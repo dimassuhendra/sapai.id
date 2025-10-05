@@ -1,0 +1,332 @@
+/* ==========================================================================
+   MENU PAGE STYLES
+   - Mengatur gaya untuk halaman detail program dan fitur (di dalam folder /menu).
+   ========================================================================== */
+
+/* --- Variabel Global (Konsistensi dengan mainStyle.css) --- */
+:root {
+    --primary-color: #3674B5;
+    --primary-color-light: #EBF4FF;
+    --accent-color: #111827;
+    --text-color: #374151;
+    --border-color: #E5E7EB;
+    --font-primary: 'Poppins', sans-serif;
+    --font-display: 'Playfair Display', serif;
+}
+
+
+/* ==========================================================================
+   Struktur Umum Halaman Detail (digunakan oleh kedinasan.php, dll.)
+   ========================================================================== */
+
+.page-container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 2.5fr 1fr; /* Default layout 2 kolom */
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.page-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.page-content p, .page-content li {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.page-content ul {
+    list-style-type: '✓ ';
+    padding-left: 1.5rem;
+}
+
+.curriculum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.feature-card {
+    background-color: #F9FAFB;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card h3 {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.cta-sidebar {
+    position: sticky;
+    top: 120px;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(54, 116, 181, 0.08);
+    padding: 2rem;
+}
+
+.cta-sidebar h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.cta-sidebar .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.cta-sidebar .price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.cta-sidebar .btn {
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+
+/* ==========================================================================
+   Struktur Khusus Halaman Chatbot (chatbot.php)
+   ========================================================================== */
+
+.chat-app-container {
+    grid-column: 1 / -1; /* Mengambil lebar penuh dari .page-container */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    gap: 1rem;
+}
+
+/* --- Sidebar Riwayat Chat --- */
+.chat-history-sidebar {
+    flex-shrink: 0;
+    width: 240px;
+    background-color: #F9FAFB;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h4 {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    color: var(--accent-color);
+}
+
+.chat-history-list {
+    list-style: none;
+    padding: 0.75rem;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.chat-history-list li {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-history-list li:hover {
+    background-color: #EFF6FF;
+}
+
+.chat-history-list li.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 500;
+}
+
+/* --- Jendela Chat Utama --- */
+.chat-container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(54, 116, 181, 0.12);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.chat-header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.chat-header .status-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    border: 1px solid #fff;
+}
+
+.new-chat-button {
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.new-chat-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: 0.75rem 1rem;
+    border-radius: 18px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message-bubble.received {
+    background-color: #F3F4F6;
+    color: var(--text-color);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+}
+
+.message-bubble.sent {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+
+.chat-input-form {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    background-color: #F9FAFB;
+}
+
+.chat-input-form input {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    margin-right: 0.75rem;
+    font-family: var(--font-primary);
+}
+.chat-input-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(54, 116, 181, 0.2);
+}
+
+.chat-input-form button {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.chat-input-form button:hover {
+    background-color: #2b5a8c;
+}
+
+
+/* ==========================================================================
+   Struktur Responsive untuk Semua Halaman Menu
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    /* Untuk Halaman Detail Program */
+    .page-container {
+        grid-template-columns: 1fr; /* Kolom jadi 1 di mobile */
+    }
+    .cta-sidebar {
+        position: static; /* Hapus sticky di mobile */
+        margin-top: 3rem;
+    }
+    .curriculum-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Untuk Halaman Chatbot */
+    .chat-app-container {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto; /* Hapus rasio aspek di mobile */
+    }
+    .chat-history-sidebar {
+        width: 100%;
+        height: 200px; /* Batasi tinggi riwayat chat */
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .chat-container {
+        height: 60vh; /* Sesuaikan tinggi chat di mobile */
+    }
+}

@@ -1,0 +1,150 @@
+-- Membuat Database (jika belum ada)
+CREATE DATABASE IF NOT EXISTS `db_bimbel` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `db_bimbel`;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `admin`
+-- Untuk menyimpan data login administrator
+--
+CREATE TABLE `admin` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Contoh data untuk tabel `admin`
+-- Passwordnya adalah 'admin123' (sudah di-hash)
+--
+INSERT INTO `admin` (`id`, `username`, `password`) VALUES
+(1, 'admin', '$2y$10$iicg.Uswy5a5t.X3u2xG9eW0oJjklST.Vf4.qVkk92P.t900QeCGe');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `fitur`
+-- Untuk menyimpan 3 kartu fitur di bawah hero section
+--
+CREATE TABLE `fitur` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ikon` varchar(255) NOT NULL COMMENT 'Path ke gambar ikon',
+  `judul` varchar(100) NOT NULL,
+  `deskripsi` text NOT NULL,
+  `link_url` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `galeri`
+-- Untuk menyimpan gambar-gambar kegiatan
+--
+CREATE TABLE `galeri` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `path_gambar` varchar(255) NOT NULL COMMENT 'Path ke file gambar',
+  `judul` varchar(150) NOT NULL,
+  `deskripsi_singkat` varchar(255) DEFAULT NULL,
+  `tanggal_upload` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `materi`
+-- Untuk menyimpan data materi pembelajaran
+--
+CREATE TABLE `materi` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `judul_materi` varchar(200) NOT NULL,
+  `deskripsi` text NOT NULL,
+  `gambar_materi` varchar(255) NOT NULL,
+  `link_download` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `pendaftar`
+-- Untuk menampung data calon siswa yang mendaftar
+--
+CREATE TABLE `pendaftar` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nama_lengkap` varchar(150) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `no_whatsapp` varchar(20) NOT NULL,
+  `program_dipilih` varchar(100) NOT NULL,
+  `tanggal_daftar` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `program`
+-- Untuk menyimpan semua program bimbel yang ditawarkan
+--
+CREATE TABLE `program` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nama_program` varchar(150) NOT NULL,
+  `deskripsi` text NOT NULL,
+  `gambar` varchar(255) NOT NULL COMMENT 'Path ke gambar thumbnail program',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `site_settings`
+-- Kunci-Nilai untuk menyimpan semua teks dan data tunggal di website
+--
+CREATE TABLE `site_settings` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `setting_name` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `setting_name` (`setting_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Contoh data awal untuk `site_settings`
+--
+INSERT INTO `site_settings` (`setting_name`, `setting_value`) VALUES
+('site_title', 'EduBot - Bimbingan Belajar'),
+('site_logo', 'assets/img/logo.png'),
+('hero_title', 'Belajar Jadi Mudah & Menyenangkan'),
+('hero_subtitle', 'Platform pembelajaran interaktif dengan bimbingan terbaik untuk meraih prestasi.'),
+('hero_button1_text', 'Hubungi Kami'),
+('hero_button1_link', 'https://wa.me/628123456789'),
+('hero_button2_text', 'Lihat Program'),
+('hero_button2_link', '#program'),
+('hero_image', 'assets/img/hero.gif'),
+('program_section_title', 'Program Unggulan Kami'),
+('gallery_section_title', 'Galeri Kegiatan'),
+('testimonial_section_title', 'Apa Kata Mereka'),
+('footer_address', 'Jl. Pendidikan No. 123, Jakarta, Indonesia'),
+('footer_phone', '0812-3456-7890'),
+('footer_email', 'info@edubot.com'),
+('footer_facebook_link', '#'),
+('footer_instagram_link', '#'),
+('footer_twitter_link', '#');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `testimoni`
+-- Untuk menyimpan testimoni dari siswa atau orang tua
+--
+CREATE TABLE `testimoni` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nama_pengguna` varchar(100) NOT NULL,
+  `keterangan` varchar(100) NOT NULL COMMENT 'misal: Siswa SMA, Lulusan PTN 2024',
+  `isi_testimoni` text NOT NULL,
+  `foto_pengguna` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
